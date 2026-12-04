@@ -6,6 +6,7 @@
   <meta name="description" content="SkyLens is a planned mobile app for your phone or tablet, with an envisioned $2/month subscription. Preview the concept in this interactive demo.">
   <title>SkyLens — Make the most of outside</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="analytics.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -111,10 +112,18 @@
       <section class="demo-cta container"><div><p class="section-kicker">LIKE WHERE THIS IS HEADING?</p><h2>More good days, <em>for $2 a month.</em></h2><p>We’re exploring a $2/month subscription for the SkyLens mobile app, designed for your phone or tablet. It’s still a concept, and early access isn’t available yet.</p></div><button class="button button-dark button-large" type="button" data-open-interest>About early access <span aria-hidden="true">↗</span></button></section>
     </section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#home" data-page-link="home">SkyLens<span class="brand-dot">.</span></a><span>MADE FOR DAYS WELL SPENT</span><span>CONCEPT DEMO · SURVEY HOSTED ON GOOGLE FORMS</span></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#home" data-page-link="home">SkyLens<span class="brand-dot">.</span></a><span>MADE FOR DAYS WELL SPENT</span><span>CONCEPT DEMO · SURVEY HOSTED ON GOOGLE FORMS</span><button class="privacy-link" type="button" data-analytics-settings>Analytics settings</button></div></footer>
 
   <dialog id="interest-dialog" aria-labelledby="interest-title">
-    <div class="dialog-content"><button class="close-dialog" type="button" aria-label="Close">×</button><p class="section-kicker">THANKS FOR YOUR INTEREST</p><h2 id="interest-title">Good things take <em>time.</em></h2><p>SkyLens is a planned mobile app for your phone or tablet, with an envisioned subscription price of $2/month. The app is still a concept; early access and a waitlist aren’t available yet.</p><p>This website is a browser-based preview. It does not collect contact details or analytics. Survey responses are collected separately through Google Forms.</p><button class="button button-dark" type="button" data-close-dialog>Got it</button></div>
+    <div class="dialog-content"><button class="close-dialog" type="button" aria-label="Close">×</button><p class="section-kicker">THANKS FOR YOUR INTEREST</p><h2 id="interest-title">Good things take <em>time.</em></h2><p>SkyLens is a planned mobile app for your phone or tablet, with an envisioned subscription price of $2/month. The app is still a concept; early access and a waitlist aren’t available yet.</p><p>This website is a browser-based preview. With your permission, it collects usage analytics through Google Analytics. It does not collect contact details. Survey responses are collected separately through Google Forms.</p><button class="button button-dark" type="button" data-close-dialog>Got it</button></div>
   </dialog>
+  <section class="analytics-consent" id="analytics-consent" aria-labelledby="analytics-consent-title" hidden>
+    <div>
+      <h2 id="analytics-consent-title">Analytics preferences</h2>
+      <p>With your permission, SkyLens uses Google Analytics and cookies to measure visits and how people use the demo, including activity selections, demo time, and clicks on the survey and early-access links. Google receives usage data. Your choice is saved on this browser and can be changed using Analytics settings in the footer. <a href="https://policies.google.com/privacy">Google Privacy Policy</a></p>
+      <p id="analytics-consent-status" role="status"></p>
+    </div>
+    <div class="analytics-actions"><button class="button button-dark" type="button" data-analytics-accept>Allow analytics</button><button class="button analytics-decline" type="button" data-analytics-decline>Decline analytics</button></div>
+  </section>
 </body>
 </html>

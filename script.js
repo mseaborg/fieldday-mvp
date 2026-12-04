@@ -68,6 +68,7 @@ function renderDemo() {
     button.setAttribute("aria-pressed", String(location.id === selectedLocation));
     button.addEventListener("click", () => {
       selectedLocation = location.id;
+      analytics.event("map_location_selected", { location_id: location.id, sport });
       renderDemo();
       pins.querySelector(`[data-location="${location.id}"]`).focus();
     });
@@ -94,11 +95,13 @@ function showPage() {
     else link.removeAttribute("aria-current");
   });
   document.title = page === "demo" ? "Explore the demo — SkyLens" : "SkyLens — Make the most of outside";
+  analytics.pageChanged(page);
 }
 
 document.querySelectorAll(".activity").forEach((button) => {
   button.addEventListener("click", () => {
     sport = button.dataset.sport;
+    analytics.event("sport_selected", { sport });
     document.querySelectorAll(".activity").forEach((item) => {
       const active = item === button;
       item.classList.toggle("active", active);
@@ -109,7 +112,13 @@ document.querySelectorAll(".activity").forEach((button) => {
 });
 
 document.querySelectorAll("[data-open-interest]").forEach((button) => {
-  button.addEventListener("click", () => dialog.showModal());
+  button.addEventListener("click", () => {
+    analytics.event("early_access_click");
+    dialog.showModal();
+  });
+});
+document.querySelectorAll('a[href="https://forms.gle/2sN2Dz3LeBFLhLZW8"]').forEach((link) => {
+  link.addEventListener("click", () => analytics.event("survey_click"));
 });
 document.querySelectorAll("[data-close-dialog], .close-dialog").forEach((button) => {
   button.addEventListener("click", () => dialog.close());

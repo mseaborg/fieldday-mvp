@@ -1,4 +1,4 @@
-# Design concept
+# SkyLens — Design concept
 Our goal is to design a product that will assist people who participate in outdoor recreational activities in assessing the global weather conditions. The idea is that we can accumulate live weather data and use that to generate a "condition score" for a particular sport. The "condition score" can be overlayed on a map so that the user can see where the best conditions are. This should help the user make decide if they will go outside, and if so where the best conditions are for their sport on that particular day.
 
 # Landing Page MVP Test

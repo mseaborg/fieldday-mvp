@@ -93,7 +93,7 @@ function showPage() {
     if (link.dataset.pageLink === page) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  document.title = page === "demo" ? "Explore the demo — Fieldday" : "Fieldday — Make the most of outside";
+  document.title = page === "demo" ? "Explore the demo — SkyLens" : "SkyLens — Make the most of outside";
 }
 
 document.querySelectorAll(".activity").forEach((button) => {
